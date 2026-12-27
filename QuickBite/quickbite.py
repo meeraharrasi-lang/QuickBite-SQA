@@ -1,13 +1,22 @@
 customer_name = input("Enter customer name: ")
-number_of_items = int(input("Enter number of food items: "))
+
+try:
+    number_of_items = int(input("Enter number of food items: "))
+except ValueError:
+    print("Invalid number of food items")
+    exit()
 
 total = 0
 
 for i in range(number_of_items):
     print("Item", i + 1)
 
-    item_price = float(input("Enter item price: "))
-    quantity = int(input("Enter quantity: "))
+    try:
+        item_price = float(input("Enter item price: "))
+        quantity = int(input("Enter quantity: "))
+    except ValueError:
+        print("Invalid numeric input. Please enter numbers only.")
+        continue
 
     if item_price > 0 and quantity > 0:
         total += item_price * quantity
